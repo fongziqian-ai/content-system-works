@@ -1,0 +1,15 @@
+file '/Users/zain/Documents/Codex/2026-07-11/wo-2/content_pipeline/output/img_00.jpg'
+duration 6.93
+file '/Users/zain/Documents/Codex/2026-07-11/wo-2/content_pipeline/output/img_01.jpg'
+duration 6.93
+file '/Users/zain/Documents/Codex/2026-07-11/wo-2/content_pipeline/output/img_02.jpg'
+duration 6.93
+file '/Users/zain/Documents/Codex/2026-07-11/wo-2/content_pipeline/output/img_03.jpg'
+duration 6.93
+file '/Users/zain/Documents/Codex/2026-07-11/wo-2/content_pipeline/output/img_04.jpg'
+duration 6.93
+file '/Users/zain/Documents/Codex/2026-07-11/wo-2/content_pipeline/output/img_05.jpg'
+duration 6.93
+file '/Users/zain/Documents/Codex/2026-07-11/wo-2/content_pipeline/output/img_06.jpg'
+duration 6.93
+file '/Users/zain/Documents/Codex/2026-07-11/wo-2/content_pipeline/output/img_06.jpg'

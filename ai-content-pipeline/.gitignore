@@ -1,7 +1,7 @@
-# 运行时生成的中间产物
-output/
-output_v2/
-output_v3/
+# 运行时生成的中间产物（仅忽略包根目录下的，保留 samples/ 样例）
+/output/
+/output_v2/
+/output_v3/
 __pycache__/
 *.pyc
-.pipeline.py.swp
+*.swp

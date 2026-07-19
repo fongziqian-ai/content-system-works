@@ -2,3 +2,6 @@
 *.swp
 __pycache__/
 *.pyc
+
+# 工具与暂存目录（非作品）
+work/
