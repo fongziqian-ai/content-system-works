@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>逆流 · 穿越逆袭系统</title>
+  <link rel="stylesheet" href="css/style.css?v=10">
+</head>
+<body>
+  <div id="app">
+    <!-- 标题界面 -->
+    <div id="title-screen" class="screen active">
+      <div class="title-bg-effects">
+        <div class="particle" style="--d:0s;--x:10%;--y:20%"></div>
+        <div class="particle" style="--d:1s;--x:30%;--y:60%"></div>
+        <div class="particle" style="--d:2s;--x:50%;--y:30%"></div>
+        <div class="particle" style="--d:0.5s;--x:70%;--y:70%"></div>
+        <div class="particle" style="--d:1.5s;--x:85%;--y:25%"></div>
+        <div class="particle" style="--d:2.5s;--x:20%;--y:80%"></div>
+        <div class="particle" style="--d:3s;--x:60%;--y:50%"></div>
+        <div class="particle" style="--d:0.8s;--x:90%;--y:85%"></div>
+      </div>
+      <div class="title-content">
+        <div class="title-logo">
+          <div class="title-sub">穿越逆袭系统</div>
+          <h1 class="title-main">逆 流</h1>
+          <div class="title-tagline">如果重来一次，你会怎么做？</div>
+        </div>
+        <div class="title-buttons">
+          <div class="era-cards">
+            <button class="era-card era-90s" onclick="UI.startEra('90s')">
+              <div class="era-card-year">1992</div>
+              <div class="era-card-name">改革春风吹满地</div>
+              <div class="era-card-hint">股票·经商·地产</div>
+            </button>
+            <button class="era-card era-00s" onclick="UI.startEra('00s')">
+              <div class="era-card-year">2000</div>
+              <div class="era-card-name">千禧之年新机遇</div>
+              <div class="era-card-hint">互联网·电商·房产</div>
+            </button>
+            <button class="era-card era-10s" onclick="UI.startEra('10s')">
+              <div class="era-card-year">2010</div>
+              <div class="era-card-name">移动互联新纪元</div>
+              <div class="era-card-hint">APP·内容·共享经济</div>
+            </button>
+          </div>
+          <button class="btn-title btn-small" onclick="UI.startNewGame()">观看序章</button>
+          <button class="btn-title btn-small" onclick="UI.showLoadScreen()">继续旅程</button>
+          <button class="btn-title btn-small" onclick="UI.showEndingGallery()">结局图鉴</button>
+          <button class="btn-title btn-small" onclick="UI.showAbout()">关于游戏</button>
+        </div>
+        <div class="title-footer">本地运行 · 无需联网 · 纯文字互动小说</div>
+      </div>
+    </div>
+
+    <!-- 游戏主界面 -->
+    <div id="game-screen" class="screen">
+      <div class="game-layout">
+        <!-- 左侧系统面板 -->
+        <aside class="system-panel" id="system-panel">
+          <div class="sys-header">
+            <span class="sys-icon">⟡</span>
+            <span class="sys-name">逆流系统</span>
+            <span class="sys-lv" id="sys-level">Lv.1</span>
+          </div>
+          <div class="sys-points">
+            <span class="label">系统积分</span>
+            <span class="value" id="sys-points-val">0</span>
+          </div>
+          <div class="era-display" id="era-display"></div>
+          <div class="stats-grid" id="stats-grid"></div>
+          <div class="sys-section">
+            <div class="sys-section-title" onclick="UI.toggleSection('quest-list')">📋 当前任务</div>
+            <div class="sys-section-body" id="quest-list"></div>
+          </div>
+          <div class="sys-section">
+            <div class="sys-section-title" onclick="UI.toggleSection('inventory-list')">🎒 物品栏</div>
+            <div class="sys-section-body" id="inventory-list"></div>
+          </div>
+          <div class="sys-section">
+            <div class="sys-section-title" onclick="UI.toggleSection('relationship-list')">👥 人际关系</div>
+            <div class="sys-section-body" id="relationship-list"></div>
+          </div>
+          <div class="sys-buttons">
+            <button class="btn-sys" onclick="UI.openShop()">系统商城</button>
+            <button class="btn-sys" onclick="UI.saveGame()">保存</button>
+            <button class="btn-sys" onclick="UI.confirmExit()">返回标题</button>
+          </div>
+        </aside>
+
+        <!-- 中央叙事区 -->
+        <main class="story-area">
+          <div class="chapter-info" id="chapter-info"></div>
+          <div class="story-text" id="story-text"></div>
+          <div class="choices-container" id="choices-container"></div>
+          <div class="story-controls">
+            <span class="skip-hint" id="skip-hint">点击文字可快进</span>
+            <div class="story-controls-right">
+              <button class="btn-control btn-skip" id="btn-skip" onclick="UI.skipTyping()">⏭ 跳过文字</button>
+              <button class="btn-control" id="btn-log" onclick="UI.toggleLog()">📜 记录</button>
+            </div>
+          </div>
+        </main>
+      </div>
+
+      <!-- 系统弹窗 -->
+      <div class="system-popup" id="system-popup"></div>
+
+      <!-- 商城弹窗 -->
+      <div class="modal-overlay" id="shop-modal">
+        <div class="modal-box">
+          <div class="modal-title">⟡ 系统商城</div>
+          <div class="shop-points">可用积分：<span id="shop-points-val">0</span></div>
+          <div class="shop-items" id="shop-items"></div>
+          <button class="btn-close" onclick="UI.closeShop()">关闭</button>
+        </div>
+      </div>
+
+      <!-- 存档弹窗 -->
+      <div class="modal-overlay" id="save-modal">
+        <div class="modal-box">
+          <div class="modal-title">💾 存档管理</div>
+          <div class="save-slots" id="save-slots"></div>
+          <button class="btn-close" onclick="UI.closeSaveModal()">关闭</button>
+        </div>
+      </div>
+
+      <!-- 对话记录弹窗 -->
+      <div class="modal-overlay" id="log-modal">
+        <div class="modal-box modal-lg">
+          <div class="modal-title">📜 旅程记录</div>
+          <div class="log-content" id="log-content"></div>
+          <button class="btn-close" onclick="UI.closeLog()">关闭</button>
+        </div>
+      </div>
+
+      <!-- 结局弹窗 -->
+      <div class="modal-overlay" id="ending-modal">
+        <div class="modal-box modal-lg">
+          <div class="ending-content" id="ending-content"></div>
+          <div class="ending-buttons" id="ending-buttons"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 关于界面 -->
+    <div id="about-screen" class="screen">
+      <div class="about-content">
+        <h2>关于《逆流》</h2>
+        <div class="about-text">
+          <p>这是一款穿越系统文风格的互动小说游戏。</p>
+          <p>你将扮演一名意外穿越回过去的现代人，携带着神秘的「逆流系统」，在90年代、00年代或10年代重新开始人生。</p>
+          <p>你的每一个选择都将影响属性变化、人际关系和最终结局。不同年代有不同的时代机遇，利用未来的记忆，你能否逆袭人生？</p>
+          <p style="color:var(--accent-cyan)">游戏完全本地运行，无需联网。所有剧情均为预设分支，无AI实时生成。</p>
+          <p style="color:var(--accent-gold)">共包含 30+ 种结局，分布在三个年代中，部分结局需要特定条件才能解锁。</p>
+          <p style="color:var(--text-dim);font-size:0.85rem">提示：多周目游玩可以解锁更多内容。某些选择只有在属性达到要求时才会出现。</p>
+        </div>
+        <button class="btn-title" onclick="UI.backToTitle()">返回标题</button>
+      </div>
+    </div>
+
+    <!-- 结局图鉴界面 -->
+    <div id="gallery-screen" class="screen">
+      <div class="gallery-content">
+        <h2>结局图鉴</h2>
+        <div class="gallery-stats" id="gallery-stats"></div>
+        <div class="gallery-grid" id="gallery-grid"></div>
+        <button class="btn-title" onclick="UI.backToTitle()">返回标题</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/engine.js?v=10"></script>
+  <script src="js/story_common.js?v=10"></script>
+  <script src="js/story_90s.js?v=10"></script>
+  <script src="js/story_00s.js?v=10"></script>
+  <script src="js/story_10s.js?v=10"></script>
+  <script src="js/story_expand_90s.js?v=10"></script>
+  <script src="js/story_expand_00s.js?v=10"></script>
+  <script src="js/story_expand_10s.js?v=10"></script>
+  <script src="js/story_linear_90s.js?v=10"></script>
+  <script src="js/story_linear_00s.js?v=10"></script>
+  <script src="js/story_linear_10s.js?v=10"></script>
+  <script src="js/story_linear_patch.js?v=10"></script>
+  <script src="js/story_linear_ext.js?v=10"></script>
+  <script src="js/ui.js?v=10"></script>
+</body>
+</html>

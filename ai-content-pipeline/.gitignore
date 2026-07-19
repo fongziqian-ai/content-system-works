@@ -1,0 +1,7 @@
+# 运行时生成的中间产物
+output/
+output_v2/
+output_v3/
+__pycache__/
+*.pyc
+.pipeline.py.swp
